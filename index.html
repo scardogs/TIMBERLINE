@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Timberline</title>
+<meta name="claude:search" content="A realistic 3D off-road driving game in the browser. Drive a loaded 4x4 up a muddy forest trail into snow, pass checkpoints and reach the summit hut before the storm. A panel switches each graphics technique on and off, from plain boxes to film look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/BufferGeometryUtils.js","three/addons/geometries/RoundedBoxGeometry.js":"./vendor/RoundedBoxGeometry.js"}}</script>
+</head><body data-mode="load">
+<canvas id="view" tabindex="-1" aria-label="Game view"></canvas>
+<section id="load"><h1>Timberline</h1><p class="by">Created by John Michael Escarlan</p><p id="loadmsg" role="status">Starting</p><div class="track"><div id="bar"></div></div></section>
+<section id="title"><h1>Timberline</h1><p class="by">Created by John Michael Escarlan</p><p>The summit hut is out of supplies and a storm is coming over the ridge. Get the truck up there first, with the cargo in one piece.</p><button id="play" class="go">Start the climb</button><p id="best"></p>
+<dl><dt>Drive</dt><dd>W A S D or arrow keys</dd><dt>Handbrake</dt><dd>Space</dd><dt>Camera</dt><dd>C</dd><dt>Reset truck</dt><dd>R</dd><dt>Before and after</dt><dd>Hold B</dd></dl></section>
+<div id="hud"><div id="top"><div><span id="clock">48.0</span><small>seconds to the next flag</small></div></div><div id="say" role="status"></div>
+<div id="left"><div class="row"><div><b id="cargo">100%</b><small>Cargo</small></div><div><b id="alt">1240 m</b><small>Altitude</small></div></div><div class="route"><div id="prog"></div><div id="ticks"></div></div></div>
+<div id="speed"><span id="kmh">0</span><small>km/h</small></div></div>
+<div id="pads"><div><button data-t="l" aria-label="Steer left">◀</button><button data-t="r" aria-label="Steer right">▶</button></div><div><button data-t="b">Brake</button><button data-t="g">Gas</button></div></div>
+<section id="pause"><h2>Paused</h2><button id="resume" class="go">Resume</button><button id="restart">Restart the climb</button><button id="quit">Back to title</button></section>
+<section id="end"><h2 id="endtitle"></h2><p id="endtext"></p><div class="row"><div><b id="r1"></b><small>Time</small></div><div><b id="r2"></b><small>Cargo left</small></div><div><b id="r3"></b><small>Altitude reached</small></div></div><button id="again" class="go">Climb again</button><button id="home">Back to title</button></section>
+<nav><button id="fxbtn" aria-expanded="false" aria-controls="panel">Graphics</button><button id="pausebtn">Pause</button></nav>
+<aside id="panel" aria-label="Graphics"><header><h2>What makes it look real</h2><button id="closefx" aria-label="Close graphics panel">✕</button></header><div id="fx"></div><button id="allfx">Switch all off</button><div class="opts"><label for="quality">Quality</label><select id="quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select><button id="mute">Sound on</button></div></aside>
+<p id="credit">Created by John Michael Escarlan</p>
+<script type="module" src="js/main.js"></script>
+</body></html>
